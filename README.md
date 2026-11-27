@@ -1,8 +1,8 @@
 # Order Engine (C++17)
 
-A small multithreaded order-processing program for Linux. It reads FIX-style order messages, turns them into order objects, processes them on worker threads, and logs everything.
+A small multithreaded order-processing program for Unix-like systems (tested on macOS).. It reads FIX-style order messages, turns them into order objects, processes them on worker threads, and logs everything.
 
-I built it to practice modern C++, multithreading, and Linux troubleshooting.
+I built this while learning C++ to get ready for a client-services engineering role. I wanted to practice classes and inheritance, threads and mutexes, and writing a log I could investigate with grep and tail. It's a learning project, not production code.
 
 ## What it does
 
@@ -46,10 +46,15 @@ grep -c ERROR orders.log
 tail -f orders.log
 ```
 
-Needs `g++` with C++17 support on Linux (or WSL / macOS).
+Needs g++ (or clang++) with C++17 support. Built and tested on macOS with Apple clang.
 
 ## Things I would improve next
 
 - Workers currently check the queue every few milliseconds. A `std::condition_variable` would let them sleep until work arrives.
 - Read messages from a file or a network socket instead of a hard-coded list.
 - Add unit tests for the parser.
+## What I learned
+
+- Why every shared piece of data needs its own lock, and how a missing lock gives wrong results.
+- Why a base class needs a virtual destructor.
+- How to turn bad input into a clear error message instead of a crash.
